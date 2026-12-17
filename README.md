@@ -37,7 +37,6 @@ Mở http://127.0.0.1:5000/ trên trình duyệt. Để dừng chương trình, 
 - `database.py`: lịch sử SQLite; cơ sở dữ liệu được tạo tự động tại `instance/history.db`.
 - `templates/`, `static/`: HTML, CSS và JavaScript.
 - `tests/`: các bài kiểm thử tự động.
-- `docs/PLAN_PRUEBAS.md`: kế hoạch cho các thí nghiệm và ảnh chụp thực tế.
 
 ## Kiểm thử tự động
 
