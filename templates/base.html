@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HTTP Request Analyzer{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header><div class="brand"><span class="logo">HTTP</span><div><strong>HTTP Request Analyzer</strong><small>Nhóm Cubans · Lập trình kịch bản</small></div></div>
+    <nav><a href="/">Gửi yêu cầu</a><a href="/history">Lịch sử</a></nav></header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Ứng dụng xử lý HTTP request · Chỉ sử dụng cho thử nghiệm được phép.</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

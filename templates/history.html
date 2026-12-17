@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Lịch sử · HTTP Request Analyzer{% endblock %}
+{% block content %}
+<div class="intro"><p class="eyebrow">SQLITE / LỊCH SỬ</p><h1>Lịch sử yêu cầu</h1><p>Lưu tối đa 100 phản hồi gần nhất; không lưu đường dẫn, tham số, headers hoặc body.</p></div>
+<section class="panel"><div class="panel-title"><h2>Danh sách yêu cầu</h2><button class="secondary" id="clear">Xóa lịch sử</button></div>
+<div id="history-error" class="error" hidden></div>
+<div class="table-wrap"><table><thead><tr><th>Thời điểm</th><th>Phương thức</th><th>Máy chủ</th><th>HTTP</th><th>Thời gian (ms)</th><th>Byte</th></tr></thead><tbody>
+{% for row in entries %}<tr><td>{{ row.created }}</td><td>{{ row.method }}</td><td>{{ row.host }}</td><td>{{ row.status }}</td><td>{{ row.elapsed }}</td><td>{{ row.size }}</td></tr>{% else %}<tr><td colspan="6">Chưa có dữ liệu.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="intro"><p class="eyebrow">HTTP CLIENT / PHÒNG THÍ NGHIỆM</p><h1>Gửi và phân tích HTTP request</h1><p>Nhập thông tin yêu cầu để kiểm tra phản hồi HTTP, mã trạng thái và headers.</p></div>
+<section class="panel">
+  <div class="panel-title"><h2>01 · Cấu hình yêu cầu</h2><span class="muted">HTTP / HTTPS</span></div>
+  <form id="request-form">
+    <label for="example">Ví dụ thực nghiệm (máy chủ cục bộ)</label>
+    <select id="example"><option value="">Chọn một ví dụ...</option>
+      <option value="get">GET — 200 OK</option><option value="post">POST JSON — 201 Created</option>
+      <option value="form">POST Form — 201 Created</option><option value="put">PUT — 200 OK</option>
+      <option value="patch">PATCH — 200 OK</option><option value="delete">DELETE — 204 No Content</option>
+      <option value="head">HEAD — 200 OK</option><option value="options">OPTIONS — 200 OK</option>
+      <option value="bad">POST — 400 Bad Request</option><option value="missing">GET — 404 Not Found</option>
+      <option value="method">POST — 405 Method Not Allowed</option><option value="error">GET — 500 Internal Server Error</option>
+      <option value="slow">GET — Timeout</option><option value="text">GET — Văn bản</option><option value="binary">GET — Nhị phân</option>
+      <option value="redirect">GET — 302 Found (chuyển hướng)</option><option value="large">GET — Nội dung lớn (&gt; 256 KiB)</option>
+    </select>
+    <div class="send-row"><div><label for="method">Phương thức</label><select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select></div>
+      <div class="grow"><label for="url">URL đích</label><input id="url" type="text" value="http://127.0.0.1:5000/demo/get" autocomplete="off"></div>
+      <div><label for="timeout">Timeout (s)</label><input type="number" id="timeout" min="1" max="15" value="5" required></div>
+      <button id="send-button" type="submit">Gửi yêu cầu</button></div>
+    <div class="two-col"><div><label for="params">Tham số truy vấn · JSON</label><textarea id="params" rows="4" spellcheck="false">{"name": "Cubans"}</textarea></div>
+      <div><label for="headers">Headers · JSON</label><textarea id="headers" rows="4" spellcheck="false">{"Accept": "application/json"}</textarea></div></div>
+    <label for="body-mode">Loại dữ liệu Body</label><select id="body-mode"><option value="none">Không có</option><option value="json">JSON</option><option value="form">Form (đối tượng JSON)</option><option value="text">Text</option></select>
+    <textarea id="body" rows="4" placeholder='{"name": "Cubans"}' spellcheck="false" disabled></textarea>
+    <p class="note">Không gửi mật khẩu, token hoặc dữ liệu cá nhân. Không tự động theo chuyển hướng HTTP. Giới hạn đọc nội dung: 256 KiB.</p>
+  </form>
+</section>
+<div id="error" class="error" role="alert" hidden></div>
+<section class="panel" id="result" hidden>
+  <div class="panel-title"><h2>02 · Kết quả phản hồi</h2><button type="button" id="export" class="secondary">Xuất JSON</button></div>
+  <p id="final-url" class="break muted"></p>
+  <div class="metrics"><div><small>Mã trạng thái</small><strong id="status">—</strong></div><div><small>Thời gian</small><strong id="duration">—</strong></div><div><small>Byte đã đọc</small><strong id="size">—</strong></div></div>
+  <p id="warning" class="note"></p>
+  <div class="tabs" role="group" aria-label="Kết quả"><button type="button" data-tab="body" class="active">Body</button><button type="button" data-tab="headers">Headers</button><button type="button" data-tab="security">Bảo mật</button></div>
+  <div id="tab-body"><pre id="response-body"></pre></div>
+  <div id="tab-headers" hidden class="table-wrap"><table><thead><tr><th>Header</th><th>Giá trị</th></tr></thead><tbody id="response-headers"></tbody></table></div>
+  <div id="tab-security" hidden class="table-wrap"><p class="note">Kiểm tra sự hiện diện của header, không phải kết luận về an toàn của toàn bộ hệ thống.</p><table><thead><tr><th>Header</th><th>Trạng thái</th><th>Giá trị / Ý nghĩa</th></tr></thead><tbody id="security-headers"></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>{% endblock %}
